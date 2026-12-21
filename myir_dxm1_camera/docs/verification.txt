@@ -1,0 +1,13 @@
+2026-11-10
+- Python compile checks: pass.
+- unittest discover -s tests: 7 tests pass.
+- Bash syntax checks: pass.
+- Official DX-APP common processors: synthetic YOLOv5, SCRFD, ArcFace tensors passed.
+- Independent read-only code review found blocking camera capture shutdown. Fixed by spawn camera process, bounded join/terminate/kill, added passing stalled-process shutdown test.
+- No target MYIR/DX-M1/UVC access. Actual NPU inference and camera GUI still require testing on target.
+- GUI render test unavailable: no accessible local display; attempted temporary dummy X server could not establish sockets. Do not claim GUI visual verification.
+
+ABI repair verification (2026-11-10):
+- Reproduced _ARRAY_API / multiarray import failure using NumPy 2.2.6 + opencv-python-headless 4.8.1.78 in a disposable venv.
+- Installed requirements-camera.txt in that same venv; cv2 imported successfully with numpy1.26.4, OpenCV4.8.1, Pillow10.4.0; cv2.resize succeeded.
+- Test runtime is x86_64 Python3.12; target arm64 Python3.10 and dx_engine still require the supplied repair_env.sh and --check on the board.

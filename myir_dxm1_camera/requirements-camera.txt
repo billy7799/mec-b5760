@@ -1,0 +1,4 @@
+# Ubuntu 22.04 / Python 3.10; local app wheels take precedence over inherited SDK packages.
+numpy==1.26.4
+opencv-python-headless==4.8.1.78
+Pillow==10.4.0

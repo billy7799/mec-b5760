@@ -1,0 +1,39 @@
+# Installed runtimes, generated files and local settings
+.venv*/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.log
+logs/
+*.pid
+.env
+.env.*
+!.env.example
+*.before*
+myir_dxm1_camera/sdk_path.txt
+helmet_demo/helmet_ipcam_dxm1/cameras.json
+
+# Recordings, transcripts and locally enrolled faces
+/mec_b5760_xvf3800_stt/data/
+/myir_dxm1_camera/data/
+*.wav
+*.mp4
+*.mov
+
+# Downloaded SDK, model assets and archives
+/dx-all-suite/
+/helmet-detection/
+/Helmet-Detection-YoloV5/
+/yolov8n-helmet-detection/
+/.xvf-sensevoice-t172-install/
+/SenseVoiceSmall-RK3576/
+/Whisper-Base-RK3576/*
+!/Whisper-Base-RK3576/README_KO.txt
+!/Whisper-Base-RK3576/whisper_manifest.json
+*.rknn
+*.dxnn
+*.onnx
+*.pt
+*.whl
+*.deb
+*.zip

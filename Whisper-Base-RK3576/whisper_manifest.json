@@ -1,0 +1,12 @@
+{
+  "model_zoo_revision": "837db8e992815ff8647eadb709f07067f4bc3a71",
+  "target": "rk3576",
+  "sha256": {
+    "mel_80_filters.txt": "dab781aec9ccef394d53fdca80977939a21fb8990af8add3b463c548396cb636",
+    "vocab_zh.txt": "d04f1423550ba73e41c1e2ca6254ae5cb2c9c01f735cd09c60c21f93c34f6eab",
+    "whisper_encoder_base_20s.onnx": "bb3b84cae0bbecf22d07f3dc1406390edcb4e2efcaa90db996816538294c3e09",
+    "whisper_decoder_base_20s.onnx": "c7dae5e7685050babf92babeca09cf25e40fb3b394265c34b501afe2270cfd18",
+    "whisper_encoder_base_20s.rknn": "4cec57342d5406192adaad954d15fe145174f13f636bc1f4ddee931895c77296",
+    "whisper_decoder_base_20s.rknn": "c504af4ff6dfb3b0fc424ce9c69766eba7b1c95c486a2f8f8ad82633b8c4123b"
+  }
+}

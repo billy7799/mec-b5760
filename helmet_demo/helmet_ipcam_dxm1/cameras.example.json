@@ -1,0 +1,18 @@
+{
+  "model": "models/helmet_yolo11n.dxnn",
+  "cameras": [
+    "${HELMET_CAM1_URL}",
+    "${HELMET_CAM2_URL}"
+  ],
+  "confidence": 0.4,
+  "iou": 0.45,
+  "classes": [
+    0,
+    2
+  ],
+  "resize_mode": "stretch",
+  "rtsp_transport": "tcp",
+  "timeout_ms": 5000,
+  "panel_width": 800,
+  "panel_height": 540
+}
