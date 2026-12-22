@@ -262,7 +262,9 @@ def arguments():
     p.add_argument('--fps',type=int,default=30); p.add_argument('--score',type=float,default=.35)
     p.add_argument('--face-score',type=float,default=.5); p.add_argument('--rec-threshold',type=float,default=.45)
     p.add_argument('--max-faces',type=int,default=5)
-    p.add_argument('--check',action='store_true',help='GUI 없이 모델 로드/실제 DX-M1 추론 점검')
+    checks = p.add_mutually_exclusive_group()
+    checks.add_argument('--check', action='store_true', help='모델 추론, 카메라 검색 및 등록 DB 점검')
+    checks.add_argument('--check-model-only', action='store_true', help='카메라 없이 DX-M1 모델 추론 점검')
     a=p.parse_args()
     if min(a.width,a.height,a.fps,a.max_faces)<=0:p.error('해상도/FPS/max-faces는 양수여야 합니다.')
     if not all(0<x<1 for x in [a.score,a.face_score,a.rec_threshold]):p.error('임계값은 0과 1 사이여야 합니다.')
@@ -270,7 +272,7 @@ def arguments():
 
 def main():
     a=arguments()
-    if a.check:
+    if a.check or a.check_model_only:
         sdk=find_sdk(a.sdk); models=find_models(sdk,{r:getattr(a,r+'_model') for r in ['object','face','recognition']})
         pipe=Pipeline(sdk,models,a.score,a.face_score,a.max_faces)
         image=np.zeros((720,1280,3),np.uint8)
@@ -279,9 +281,12 @@ def main():
         print('[CHECK] faces:',len(pipe.faces.run(image)))
         emb=pipe.rec.run(np.zeros((112,112,3),np.uint8))
         print('[CHECK] embedding:',np.asarray(emb[0].embedding).shape)
-        print('[CHECK] camera candidates:',camera_candidates(a.camera))
-        Gallery(Path(a.data_dir)/'gallery.json',model_hash(models['recognition']))
-        print('[CHECK] model inference and gallery checks passed. Camera streaming is checked by Start.')
+        if a.check:
+            print('[CHECK] camera candidates:', camera_candidates(a.camera))
+            Gallery(Path(a.data_dir) / 'gallery.json', model_hash(models['recognition']))
+            print('[CHECK] model inference and gallery checks passed. Camera streaming is checked by Start.')
+        else:
+            print('[CHECK] DX-M1 model inference passed.')
         return
     root=tk.Tk(); App(root,a); root.mainloop()
 if __name__=='__main__':main()

@@ -233,7 +233,7 @@ for engine_type, name in models:
     print(f"[OK] {name} RKNN inference")
 PY
     )
-    bash "$CAMERA_APP/run.sh" --check
+    bash "$CAMERA_APP/run.sh" --check-model-only
     if ((FULL)); then
         bash "$HELMET_APP/run_helmet_dual_ipcam.sh" --config "$HELMET_APP/cameras.example.json" --check-model
     fi
